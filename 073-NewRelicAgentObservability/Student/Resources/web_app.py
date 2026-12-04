@@ -186,13 +186,13 @@ model_id = os.environ.get("MODEL_ID", "gpt-5-mini")
 # ============================================================================
 # Challenge 02: TODO - Create the OpenAI Chat Client
 # ============================================================================
-# HINT: use `OpenAIChatClient` with appropriate parameters, i.e. base_url, api_key, model_id
+# HINT: use `OpenAIChatClient` with appropriate parameters, i.e. base_url, api_key, model
 
 
 # ============================================================================
 # Challenge 02: TODO - Create the Travel Planning Agent
 # ============================================================================
-# HINT: use `openai_chat_client.as_agent(...)` with appropriate parameters, i.e. chat_client, instructions, tools
+# HINT: use `openai_chat_client.as_agent(...)` with appropriate parameters, i.e. client, instructions, tools
 
 
 # ============================================================================
@@ -299,7 +299,7 @@ async def plan_trip():
         # HINT: response = await agent.run(???)
 
         # Challenge 02: TODO - Extract the travel plan from response
-        # HINT: text_content = response.messages[???].contents[???].text
+        # HINT: text_content = response
 
         # Challenge 03: TODO - Add response attributes to span
         # HINT: agent_span.set_attribute(???, ???)

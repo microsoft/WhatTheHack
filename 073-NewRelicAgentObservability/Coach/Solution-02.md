@@ -74,7 +74,7 @@ The [Example solution implementation](./Solutions/Challenge-02/) folder contains
 **Cause:** Tools not registered or prompt doesn't trigger tool use
 **Solution:**
 
-- Verify tools are passed to `ChatAgent(tools=[...])`
+- Verify tools are passed to `Agent(tools=[...])`
 - Check tool function signatures have proper type hints
 - Ensure docstrings describe when tool should be used
 - Test with explicit prompts like "What's the weather in Paris?"

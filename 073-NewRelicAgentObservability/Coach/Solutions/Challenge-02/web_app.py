@@ -12,8 +12,8 @@ from flask import Flask, render_template, request, jsonify
 # Challenge 02: TODO - Import Microsoft Agent Framework
 # HINT: from agent_framework.openai import ???
 # HINT: from agent_framework import ???
+from agent_framework import Agent
 from agent_framework.openai import OpenAIChatClient
-from agent_framework import ChatAgent
 
 # Challenge 03: TODO - Import OpenTelemetry instrumentation
 # HINT: from agent_framework.observability import ???
@@ -106,11 +106,11 @@ def get_random_destination() -> str:
 
     Hint: Simply return a confirmation message with the destination name
     """
-    
+
     # Simulate network latency with a small random sleep
     delay_seconds = uniform(0, 0.99)
     time.sleep(delay_seconds)
-    
+
     destinations = ["Garmisch-Partenkirchen", "Munich",
                     "Paris", "New York", "Tokyo", "Sydney", "Cairo"]
     destination = destinations[randint(0, len(destinations) - 1)]
@@ -140,16 +140,16 @@ def get_weather(location: str) -> str:
     Returns:
         Weather description string
     """
-    
+
     # Simulate network latency with a small random float sleep
     delay_seconds = uniform(0.3, 3.7)
     time.sleep(delay_seconds)
-    
+
     # fail every now and then to simulate real-world API unreliability
     if randint(1, 10) > 7:
         raise Exception(
             "Weather service is currently unavailable. Please try again later.")
-        
+
     logger.info(f"Fetching weather for location: {location}")
 
     # Challenge 05: TODO - Increment tool call counter
@@ -170,11 +170,11 @@ def get_datetime() -> str:
     Returns:
         Current date and time as string
     """
-    
+
     # Simulate network latency with a small random float sleep
     delay_seconds = uniform(0.10, 5.0)
     time.sleep(delay_seconds)
-    
+
     logger.info("Fetching current date and time.")
 
     # Challenge 05: TODO - Increment tool call counter
@@ -188,19 +188,19 @@ model_id = os.environ.get("MODEL_ID", "gpt-5-mini")
 # ============================================================================
 # Challenge 02: TODO - Create the OpenAI Chat Client
 # ============================================================================
-# HINT: use `OpenAIChatClient` with appropriate parameters, i.e. base_url, api_key, model_id
+# HINT: use `OpenAIChatClient` with appropriate parameters, i.e. base_url, api_key, model
 openai_chat_client = OpenAIChatClient(
     base_url=os.environ.get("MSFT_FOUNDRY_ENDPOINT"),
     api_key=os.environ.get("MSFT_FOUNDRY_API_KEY"),
-    model_id=model_id
+    model=model_id
 )
 
 # ============================================================================
-# Challenge 02: TODO - Create the Travel Planning ChatAgent
+# Challenge 02: TODO - Create the Travel Planning Agent
 # ============================================================================
-# HINT: use `ChatAgent` with appropriate parameters, i.e. chat_client, instructions, tools
-agent = ChatAgent(
-    chat_client=openai_chat_client,
+# HINT: use `Agent` with appropriate parameters, i.e. client, instructions, tools
+agent = Agent(
+    client=openai_chat_client,
     instructions="You are a helpful AI Agent that can help plan vacations for customers at random destinations.",
     # Tool functions available to the agent
     tools=[get_random_destination, get_weather, get_datetime]
@@ -210,7 +210,7 @@ agent = ChatAgent(
 # Challenge 07: TODO - Harden System Prompt Against Prompt Injection
 # ============================================================================
 # HINT: HARDENED_INSTRUCTIONS = hardenInstructions(instructions)
-# HINT: use `ChatAgent` with hardened instructions
+# HINT: use `Agent` with hardened instructions
 
 # ============================================================================
 # Challenge 07: TODO - Security Detection Functions
@@ -226,6 +226,7 @@ agent = ChatAgent(
 # ============================================================================
 # Flask Routes
 # ============================================================================
+
 
 @app.route('/')
 def index():
@@ -314,10 +315,9 @@ async def plan_trip():
         loop.close()
 
         # Challenge 02: TODO - Extract the travel plan from response
-        # HINT: text_content = response.messages[???].contents[???].text
-        last_message = response.messages[-1]
-        text_content = last_message.contents[0].text
-        
+        # HINT: text_content = response
+        text_content = response
+
         # Challenge 03: TODO - Add response attributes to span
         # HINT: agent_span.set_attribute(???, ???)
 

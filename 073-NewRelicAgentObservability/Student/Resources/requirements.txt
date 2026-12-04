@@ -1,4 +1,5 @@
 agent-framework-core
+agent-framework-openai
 flask[async]
 flask-cors
 requests
