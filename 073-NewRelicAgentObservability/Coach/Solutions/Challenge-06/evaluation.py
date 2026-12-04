@@ -14,7 +14,7 @@ from datetime import datetime
 from typing import Optional
 from dataclasses import dataclass, field, asdict
 
-from agent_framework import ChatAgent
+from agent_framework import Agent
 from agent_framework.openai import OpenAIChatClient
 from agent_framework.observability import get_tracer, get_meter
 
@@ -220,13 +220,13 @@ class TravelPlanEvaluator:
 
         client_kwargs = {
             "api_key": api_key,
-            "model_id": model_id
+            "model": model_id
         }
         if base_url:
             client_kwargs["base_url"] = base_url
 
-        self.evaluator_agent = ChatAgent(
-            chat_client=OpenAIChatClient(**client_kwargs),
+        self.evaluator_agent = Agent(
+            client=OpenAIChatClient(**client_kwargs),
             instructions="""You are a quality assurance expert evaluating AI-generated travel plans.
 
 Your job is to analyze travel plan responses for potential issues across these dimensions:
