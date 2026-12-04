@@ -68,21 +68,6 @@
         dateInput.setAttribute('min', today);
         dateInput.value = today;
         
-        // Show destination description when selected
-        const destinationSelect = document.getElementById('destination');
-        const descriptionDiv = document.getElementById('destinationDescription');
-        
-        destinationSelect.addEventListener('change', function() {
-            const selectedOption = this.options[this.selectedIndex];
-            const description = selectedOption.getAttribute('data-description');
-            
-            if (description && this.value) {
-                descriptionDiv.textContent = description;
-                descriptionDiv.style.display = 'block';
-            } else {
-                descriptionDiv.style.display = 'none';
-            }
-        });
         
         // Show loading message when form is submitted
         document.getElementById('travelForm').addEventListener('submit', function() {
