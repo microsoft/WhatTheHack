@@ -14,9 +14,9 @@ In this challenge, you will compare two models on a quick task and an open-ended
 
 ### Before you start
 
-1. Open GitHub Copilot Chat and find the **model picker**, where you choose which model answers your prompt.
-2. Choose a **lower-cost model** and a **premium (higher-cost) model** available to your organization.
-3. Use a **new chat for each attempt**, with the same chat mode and no extra file attachments, so earlier answers do not influence later ones. Use a mode that answers in chat without editing your project.
+- Open GitHub Copilot Chat and find the **model picker**, where you choose which model answers your prompt.
+- Choose a **lower-cost model** and a **premium (higher-cost) model** available to your organization.
+- Use a **new chat for each attempt**, with the same chat mode and no extra file attachments, so earlier answers do not influence later ones. Use a mode that answers in chat without editing your project.
 
 Record only short answers in the tables below. Use actual usage or cost information if your environment exposes it. For organizations and enterprises on usage-based billing, usage is measured in **AI credits**, based on model rates and tokens consumed. If your environment reports premium requests instead, record that unit without converting it to credits.
 
@@ -28,9 +28,7 @@ Record only short answers in the tables below. Use actual usage or cost informat
 
 Can both models complete a simple, checkable task?
 
-1. Start a new chat, select the lower-cost model, and send the prompt below **once**.
-2. Start another new chat, select the premium model, and send the **same prompt once**.
-3. Check both answers against the answer key and fill in the table. Do not retry.
+In two separate new chats, send the prompt below **once**: use the lower-cost model in one chat and the premium model in the other. Compare both responses with the answer key and fill in the table. Do not retry either prompt.
 
 ```
 Sort these software version numbers from oldest to newest and list them in
@@ -57,7 +55,7 @@ If both answers are correct and follow the requested format, the higher-priced m
 
 Most real work has no answer key. Here, you will compare how the models handle missing requirements and produce a useful implementation plan. **There is not necessarily one correct solution.**
 
-1. In a new chat with the lower-cost model, send this prompt:
+- In a new chat with the lower-cost model, send this prompt:
 
 ```
 I want to build a pickleball app. Produce an implementation plan.
@@ -66,7 +64,7 @@ top 5 risks or hidden complexities that could derail this project,
 and highlight them in the plan.
 ```
 
-2. If the model asks questions and waits, reply with the brief below. If it already produced a plan, send the same brief once and ask it to update the plan. Use this identical reply for both models:
+- If the model asks questions and waits, reply with the brief below. If it already produced a plan, send the same brief once and ask it to update the plan. Use this identical reply for both models:
 
 ```
 The app is for members of one local pickleball club to book courts.
@@ -76,8 +74,9 @@ hours. No payments, rankings, or matchmaking in the first version.
 Use these requirements to produce the plan and highlight the top 5 risks.
 ```
 
-3. Repeat steps 1-2 in a new chat with the premium model.
-4. Compare the plans using the table below. Stop after the shared brief; do not keep prompting for a better answer.
+- Repeat with the **premium model** in a new chat, using the exact same prompt and brief.
+
+- Compare the plans using the table below. Stop after the shared brief; do not keep prompting for a better answer.
 
 ### Record
 
@@ -110,11 +109,11 @@ The cost trade-off is whether the result meets your needs with less follow-up an
 
 According to the [Fusion documentation](https://docs.github.com/en/copilot/concepts/models/copilot-fusion), **Fusion Standard** selects one model per task. Higher effort levels can use additional models for drafting and review. Fusion usage is billed for the models it uses, with no separate Fusion charge; additional model calls can consume more AI credits. Check current pricing and any applicable discounts rather than assuming Fusion is cheaper.
 
-1. Start a new chat with the same chat mode and context as Part 2. Open the model picker and select **Copilot Fusion**, using **Standard** for this comparison.
-2. Repeat the **exact Part 2 prompt and shared brief**, following the same two-prompt limit.
-3. Observe which model is used, if visible. The documentation describes model information during progress and a model list when you hover over the effort level name below the response. If your client does not show it, record **not visible**; do not ask the model to identify itself.
-4. Fill in the Fusion column in the Part 2 table. In its heading, note the effort level and model used, if shown.
-5. Compare the three attempts. Name **one observed difference**, or write **no meaningful difference**.
+Start a new chat using the same mode and context as Part 2. In the model picker, select **Copilot Fusion** with the **Standard** effort level. Repeat the exact Part 2 prompt and shared brief, following the same two-prompt limit.
+
+If model information appears during progress or when you hover over the effort level below the response, record it. Otherwise, write **not visible**. Do not ask the model to identify itself.
+
+Complete the Fusion column in the Part 2 table, noting the effort level and model used in its heading if shown. Then compare all three attempts and name **one observed difference**, or write **no meaningful difference**.
 
 > **Availability:** Models and Fusion availability depend on your plan and organization policies. If Fusion Standard is not available, ask your facilitator for a demonstration and mark the column **demo** or **unavailable**. Do not change organization policies or spend time troubleshooting during the challenge.
 
