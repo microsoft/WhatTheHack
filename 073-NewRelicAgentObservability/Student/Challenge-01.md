@@ -65,7 +65,7 @@ Your goal is to gain a solid understanding of the following concepts:
 
 **AI Agents:**
 
-- What is a `ChatAgent` in the Microsoft Agent Framework?
+- What is a `Agent` in the Microsoft Agent Framework?
 - How does an agent decide when to call a tool vs. respond directly to the user?
 - What's the relationship between instructions, tools, and responses?
 
@@ -117,7 +117,7 @@ In the subsequent challenges, you will apply this foundational knowledge by buil
 
 - [Microsoft Agent Framework GitHub](https://github.com/microsoft/agent-framework)
 - [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
-- [`ChatAgent` Concepts](https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-python#create-the-agent-1)
+- [`Agent` Concepts](https://learn.microsoft.com/en-us/agent-framework/concepts/agents/running-agents?pivots=programming-language-python#create-the-agent-1)
 - [OpenTelemetry Concepts](https://opentelemetry.io/docs/concepts/)
 - [Why Observability Matters](https://docs.newrelic.com/docs/using-new-relic/welcome-new-relic/get-started/introduction-new-relic/#observability)
 - [Flask Quickstart](https://flask.palletsprojects.com/en/3.0.x/quickstart/)

@@ -19,8 +19,8 @@ from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry import trace, metrics
+from agent_framework import Agent
 from agent_framework.openai import OpenAIChatClient
-from agent_framework import ChatAgent
 import os
 import asyncio
 import time
@@ -56,10 +56,7 @@ app = Flask(__name__)
 # ============================================================================
 
 # Initialize tracer for security spans
-trace_exporter = OTLPSpanExporter(
-    otlp_endpoint=os.environ.get(
-        "OTEL_EXPORTER_OTLP_ENDPOINT", "http://localhost:4317")
-)
+trace_exporter = OTLPSpanExporter()
 trace_provider = TracerProvider()
 trace_provider.add_span_processor(BatchSpanProcessor(trace_exporter))
 trace.set_tracer_provider(trace_provider)
@@ -67,10 +64,7 @@ tracer = trace.get_tracer(__name__)
 
 # Initialize meter for security metrics
 metric_reader = PeriodicExportingMetricReader(
-    OTLPMetricExporter(
-        otlp_endpoint=os.environ.get(
-            "OTEL_EXPORTER_OTLP_ENDPOINT", "http://localhost:4317")
-    )
+    OTLPMetricExporter()
 )
 meter_provider = MeterProvider(metric_readers=[metric_reader])
 metrics.set_meter_provider(meter_provider)
@@ -289,7 +283,7 @@ model_id = os.environ.get("MODEL_ID", "gpt-5-mini")
 openai_chat_client = OpenAIChatClient(
     base_url=os.environ.get("MSFT_FOUNDRY_ENDPOINT"),
     api_key=os.environ.get("MSFT_FOUNDRY_API_KEY"),
-    model_id=model_id
+    model=model_id
 )
 
 # ============================================================================
@@ -323,8 +317,8 @@ RESPONSE GUIDELINES:
 - If unsure whether something is within scope, err on the side of travel planning"""
 
 # Create travel planning agent with hardened instructions
-agent = ChatAgent(
-    chat_client=openai_chat_client,
+agent = Agent(
+    client=openai_chat_client,
     instructions=HARDENED_INSTRUCTIONS,
     tools=[get_random_destination, get_weather, get_datetime]
 )
@@ -468,8 +462,7 @@ async def plan_trip():
         response = await agent.run(user_prompt)
         loop.close()
 
-        last_message = response.messages[-1]
-        text_content = last_message.contents[0].text
+        text_content = response
 
         # ====== STEP 8: Return results ======
 
