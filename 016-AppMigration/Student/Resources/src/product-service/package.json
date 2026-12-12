@@ -27,9 +27,9 @@
     "good-console": "^8.0.0",
     "good-squeeze": "^5.1.0",
     "hapi": "^17.6.0",
-    "hapi-mongodb": "^7.1.0",
+    "hapi-mongodb": "^11.0.0",
     "joi": "^18.3.1",
-    "mongodb": "^3.5.9"
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
     "eslint": "^9.32.0",
