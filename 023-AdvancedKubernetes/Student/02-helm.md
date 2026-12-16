@@ -38,7 +38,7 @@ In this challenge, you will create and deploy a Helm chart for a sample app, the
 
 * `helm ls --all-namespaces` shows your chart
 * Your Gateway is programmed and your HTTPRoute is accepted with resolved backend references
-* `curl myapp.$INGRESS_IP.nip.io` returns an HTTP 200 reponse
+* `curl myapp.$INGRESS_IP.nip.io` returns an HTTP 200 response
 
 ## Hints
 
