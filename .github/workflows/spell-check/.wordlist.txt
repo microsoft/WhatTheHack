@@ -33,7 +33,9 @@ AppGW
 AppInsights
 ApplicationGateway
 ApplicationInsights
+approuting
 appsettings
+appVersion
 args
 ARM
 ARO
@@ -48,7 +50,9 @@ authn
 authz
 AutoML
 Autoscale
+autoscaled
 Autoscaler
+autoscalers
 AVD
 awk
 AWS
@@ -78,6 +82,7 @@ Bing
 bluegreen
 Bootcamp
 BSON
+busybox
 BYOK
 BYOL
 CamelCase
@@ -112,6 +117,7 @@ cmd
 CmdLet
 CmdLets
 CNAME
+CNCF
 CNI
 CODEOWNERS
 CodeQL
@@ -167,6 +173,7 @@ DBAs
 DBMS
 DBs
 declaratively
+Deis
 DEK
 Dependabot
 deprovision
@@ -187,6 +194,7 @@ DNAT
 DNS
 Dockerfile
 Dockerfiles
+Dockerhub
 Dockerize
 DocumentDB
 docx
@@ -206,6 +214,7 @@ eBook
 eg
 EKS
 ElasticsearchWithFoundry
+enablement
 EntityFramework
 env
 EOF
@@ -233,6 +242,7 @@ FluentD
 foreach
 FQDN
 FQDNs
+freecodecamp
 FrontDoor
 frontend
 frontmatter
@@ -241,6 +251,7 @@ fullscreen
 func
 gamify
 Gamify
+GatewayClass
 GCP
 GDPR
 geospatial
@@ -275,6 +286,7 @@ HSMs
 html
 http
 HttpClient
+HTTPRoute
 https
 httpx
 hyperscale
@@ -307,6 +319,7 @@ IPs
 IPSEC
 ISA
 ISE
+Istio
 Jaeger
 JavaScript
 JDBC
@@ -325,15 +338,21 @@ Jupyter
 JWT
 Kafka
 Kanban
+kargo
+Karpenter
 KEDA
 Kepware
 KeyVault
 Kibana
+kube
 kubeconfig
 kubectl
+kubectx
 kubenet
+kubens
 Kubernetes
 Kusto
+kustomization
 kustomize
 LA
 LastName
@@ -344,6 +363,7 @@ LinkedIn
 LinkerD
 Linq
 Linux
+Liveness
 LLC
 LoadBalancer
 LOC
@@ -381,6 +401,7 @@ multiuser
 mv
 MVC
 MVVM
+myapp
 MyNewHack
 MySQL
 namespace
@@ -433,6 +454,7 @@ OpenShift
 openSUSE
 orchestrator
 OSS
+OSX
 OU
 Owin
 PaaS
@@ -454,6 +476,7 @@ PIPs
 PLC
 PoC
 POC
+podinfo
 POSIX
 Postgres
 PostgreSQL
@@ -578,6 +601,7 @@ StateStore
 stderr
 stdin
 stdout
+stefanprodan
 STG
 StorageAccountName
 StorageClass
@@ -678,6 +702,7 @@ WAF
 walkthrough
 watchlists
 wc
+WeaveWorks
 WebApp
 Webhook
 webpage
@@ -686,6 +711,7 @@ webservers
 WebSocket
 wget
 WhatTheHack
+WhatTheHack's
 worktree
 WriteLine
 WSL
