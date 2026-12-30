@@ -129,10 +129,8 @@ To complete this challenge successfully, you should be able to:
 
 ## Advanced Challenges (Optional)
 
-Too comfortable? Try the pickleball planning task with **Copilot Fusion** as an additional comparison.
+You have seen how choosing different models can affect results. New models are released constantly, so it can be hard to know which model to select. **Copilot Fusion** can help when you are unsure by selecting a model for the task. Try the same pickleball planning task and compare Fusion's result with your hand-picked model results.
 
 - In a new chat, repeat the exact Part 2 prompt and shared brief using the same chat mode and starting context. Select Fusion Standard if it is available.
-- Compare its plan with the two manual attempts using the same checks. Record the model or effort only if the interface shows it; record usage only if visible, otherwise write **not visible**.
+- Compare its plan with the two hand-picked attempts using the same checks. If the interface shows which model Fusion selected or its effort level, record it; record usage only if visible, otherwise write **not visible**.
 - Note one observed difference or **no meaningful difference**. If Fusion is unavailable, record that and continue without changing organization or shared settings.
-
-This is an observation, not a benchmark: do not assume Fusion will improve the plan or reduce cost.
