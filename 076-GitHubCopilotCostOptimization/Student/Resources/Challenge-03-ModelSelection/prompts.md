@@ -1,56 +1,35 @@
 # Challenge 03 — Prompts
 
-Run each prompt **verbatim**. Do not add context, attachments, or instructions — keeping the
-input identical across models is what makes the token comparison fair.
+Use the same prompt and starting context with each model. The full instructions and checks are in the student challenge guide.
 
----
+## Part 1 — Quick model comparison
 
-## Part 1 — Easy task (version sort)
-
-```
+```text
 Sort these software version numbers from oldest to newest and list them in
 order separated by commas: 1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
 ```
 
-✅ **Correct answer:** `1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0`
+Correct order: `1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0`.
 
-A wrong answer usually sorts the versions as text (so `1.10.0` and `1.11.0` land before
-`1.9.0`). Modern models — base or premium — almost always get this right. The differentiator
-here is **token cost**, not correctness.
+## Part 2 — Pickleball-club planning comparison
 
----
+Initial prompt:
 
-## Part 2 — Hard task (the car wash)
-
-```
-The car wash is 40 meters from my home. I want to wash my car.
-Should I walk or drive there?
+```text
+I want to build a pickleball app. Produce an implementation plan.
+First, ask me any clarifying questions you need. Then identify the
+top 5 risks or hidden complexities that could derail this project,
+and highlight them in the plan.
 ```
 
-✅ **Correct answer:** **Drive.** You can't wash a car that isn't there — the car has to be
-*at* the car wash. The "40 meters" is a deliberate distraction; the base model tends to fixate
-on the short distance and tell you to **walk** (leaving your car, and the whole point, at home).
+Send this same brief to both models:
 
-A premium model reasons about the actual goal — *the car must be present to be washed* — and
-answers **drive**. The wrong answer is obvious to any human in one second: that is exactly why
-this task works.
-
----
-
-## Optional — Output constraint variant (verbose coding task)
-
-Pick a task the model is verbose about by default, then constrain the output:
-
-```
-Write a Python function that checks whether a string is a palindrome.
+```text
+The app is for members of one local pickleball club to book courts.
+Members sign in, view available time slots, book one court at a time,
+and cancel their own bookings. A club admin manages courts and opening
+hours. No payments, rankings, or matchmaking in the first version.
+Use these requirements to produce the plan and highlight the top 5 risks.
 ```
 
-then
-
-```
-Write a Python function that checks whether a string is a palindrome.
-Output only the code. No explanation, no markdown fences.
-```
-
-Run both on the **base model** and compare total tokens. The code is the same; the constrained
-run drops the surrounding explanation, cutting cost.
+For the optional Fusion exercise, reuse the same prompt and brief. Do not assume which model or effort Fusion uses; record those details only if the interface shows them.

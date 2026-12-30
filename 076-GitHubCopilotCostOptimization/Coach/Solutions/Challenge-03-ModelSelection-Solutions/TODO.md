@@ -1,4 +1,6 @@
-# Challenge 03 — Author TODO / Deferred
+# Challenge 03 — Historical Author Notes
+
+These notes refer to an earlier version of Challenge 03, not the current pickleball-planning comparison.
 
 Coach/author notes. The challenge is complete and runnable. This tracks follow-ups.
 

@@ -4,59 +4,60 @@
 
 ## Introduction
 
-Every MCP tool and Skill you enable adds token overhead to every agent step. Each tool's name, description, and parameter schema are advertised to the model on every request—even if the tool is never invoked. A session with many unused tools burns credits before you've written a line of code.
-
-Meanwhile, changing configuration mid-session can trigger cache invalidation, forcing expensive cold restarts where previously cached context must be reprocessed.
-
-In this challenge, you'll measure the real cost of tool sprawl and observe how session hygiene affects your credit spend.
+Copilot can use repository tools to look up source files. Tool definitions may add context to a request, but a response alone does not show which tools were used or how much usage they consumed. In this challenge, you will verify a small read-only lookup against a pinned source revision and record only what your environment actually exposes.
 
 ## Description
 
-This challenge has two parts: measuring MCP tool overhead and observing cache invalidation behavior.
+Use an already available read-only repository tool, if one is provided in your Copilot environment, to inspect the root `package.json` in [microsoft/TypeScript at the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json). Do not run scripts, edit files, or change shared tool settings. If no repository-reading tool is available, record that limitation; do not install or configure one for this challenge.
 
-### Part 1: Measure MCP Tool and Skills Overhead
+Use this exact prompt:
 
-Use GitHub Copilot to scan/find something in the `microsoft/TypeScript` repository and report back.
+```text
+Inspect only the root package.json in microsoft/TypeScript at commit
+89f33179f4362995cc4a9d523e49493f52127b31. Use an available read-only
+repository tool to retrieve the file at that exact revision. Report the
+scripts.build and scripts.test values exactly as written, with the file path
+and revision. Do not run commands, edit files, or guess. If you cannot access
+the pinned file with a read-only repository tool, say so.
+```
 
-If you don't have MCP servers enabled already, try the GitHub MCP server with all its tools. Complete the task with all tools enabled and record your credit spend.
+If your environment lets you select repository tools per chat without changing shared settings, compare an attempt without repository-reading access with an attempt using one available read-only repository tool. Keep the prompt, model, chat mode, reasoning settings, starting context, and source revision identical; vary only repository-reading access. Otherwise, make one attempt with the tool if it is available and mark the comparison **unavailable**.
 
-Next, identify which MCP tools and skills were actually used.
+### Record
 
-Disable the unused tools and skills, repeat the scan, and measure the credit difference. Each unused tool adds token overhead on every agent step because its schema is included in the system prompt.
+| Observation | Without repository-reading access | With read-only repository tool |
+|---|---|---|
+| `scripts.build` and `scripts.test` reported, or "unable to verify" | | |
+| File path and pinned revision cited? (yes/no) | | |
+| Repository tool invocation visible? (yes/no/not visible) | N/A | |
+| Usage/cost and unit, if visible; otherwise "not visible" | | |
 
-### Part 2: Observe Cache Invalidation
-
-Complete the repository scan twice more under different conditions:
-
-**Clean Session:** Configure your tools once, then complete the entire scan without making any configuration changes. Record total credits.
-
-**Messy Session:** Start the scan, but mid-way through deliberately make configuration changes—disable a tool, edit your `.github/copilot-instructions.md` file, or switch to a different reasoning effort level. Finish the scan and record total credits.
-
-Observe which configuration changes cause measurable credit spikes. These spikes indicate cache invalidation—when GitHub Copilot must reprocess previously cached context.
+Validate any reported values against the pinned `package.json` linked above. Tool activity and per-request usage may not be exposed; record **not visible** rather than inferring them from the answer, output length, or displayed model rates.
 
 ## Success Criteria
 
 To complete this challenge successfully, you should be able to:
 
-- Show which MCP tools were enabled at the start
-- Complete the TypeScript repository scan and generate a report with file paths and dependencies
-- Identify which tools were actually invoked by examining VS Code Output panel logs
-- Demonstrate measurable credit savings from disabling unused tools on the same scan task
-- Show comparative credit costs between clean session and messy session approaches
-- Explain which configuration changes you observed causing cache invalidation
-- Document your findings: tool count before/after, credits before/after, credit difference between clean/messy sessions
+- Verify the reported script values against the root `package.json` at the specified commit, or show that the file could not be accessed
+- Demonstrate a read-only repository lookup, or record that no such tool was available
+- Show that any comparison kept the prompt and other settings the same, varying only repository-reading access; otherwise mark comparison unavailable
+- Record tool activity and usage only when visible, using **not visible** when the interface does not show them
 
 ## Learning Resources
 
-- [Managing Context in GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/context-management)
+- [TypeScript root package.json at the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json)
 - [Model Context Protocol Tools Specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools.md)
-- [Anthropic Prompt Caching](https://claude.com/blog/prompt-caching)
-- [GitHub Copilot Usage-Based Billing](https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises)
+- [GitHub Copilot Usage-Based Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
 
 ## Tips
 
-- The VS Code Output panel (View → Output → "GitHub Copilot") shows actual tool invocations
-- Each MCP tool's schema (name, description, parameters) is sent to the model on every request
-- System prompt changes (like editing instruction files or toggling tools) can invalidate cached context
-- The GitHub MCP server typically includes tools like: search_code, get_file_contents, create_issue, search_users, list_pull_requests
-- For this scanning task, you likely only need search_code and get_file_contents
+- Confirm the repository, file path, and commit before trusting a result.
+- Keep the task read-only; the build and test scripts are values to inspect, not commands to run.
+- A displayed model rate is not measured usage, and an answer by itself does not prove a tool was called.
+
+## Advanced Challenges (Optional)
+
+If your environment already exposes prompt-cache details, observe them during a repeated read-only lookup. Prompt caching is not specific to repository tools, and usage differences alone do not prove a cache hit or invalidation.
+
+- Record only cache or usage fields the interface actually shows. **Not visible** or **inconclusive** is a valid result; no cache hit or savings is required.
+- Do not alter shared settings, change models, or modify the prompt to force a cache outcome.

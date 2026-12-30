@@ -1,4 +1,7 @@
-# Challenge 03 — Measured Results (Answer Key)
+# Challenge 03 — Historical Measured Results (Earlier Exercise)
+
+These measurements apply only to the earlier version-sort and car-wash tasks. They are not an
+answer key, expected winner, or usage estimate for the current pickleball-planning exercise.
 
 Source: GitHub Models inference API. Method: `harness.py`, **n=4 trials per (model, task)**,
 single-shot (no retries). Exact token counts vary by model version; the **pattern is stable.**

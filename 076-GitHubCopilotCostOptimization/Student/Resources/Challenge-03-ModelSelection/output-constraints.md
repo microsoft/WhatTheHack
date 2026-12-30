@@ -1,38 +1,14 @@
-# Output Constraints — Cheat Sheet
+# Output Constraints — Examples
 
-Output tokens usually cost more than input tokens. Constraining what the model *produces* is
-a cost lever you control on **every** model. Use these patterns when you don't need narration.
+An output constraint tells a model what form or level of detail you need. It can make a response easier to check or use, but it does not guarantee correctness or lower usage.
 
-| Goal | Add to your prompt | Effect |
-|---|---|---|
-| Answer only | "Answer with only the number/value, nothing else." | Removes restated reasoning + preamble |
-| Code only | "Output only the code. No explanation, no markdown fences." | Cuts the "Here's how it works..." paragraphs |
-| Cap verbosity | "Explain in 50 words or fewer." | Hard ceiling on output length |
-| Structured output | "Respond as JSON matching: `{ \"result\": number }`" | Prevents rambling; easy to parse |
-| No restatement | "Do not repeat the question or summarize the task." | Removes echo of the input |
-| Bounded list | "List at most 3 items." | Stops over-generation |
+| Goal | Example instruction |
+|---|---|
+| Answer only | "Answer with only the requested value." |
+| Code only | "Output only the code. No explanation or markdown fences." |
+| Limit detail | "Explain in 50 words or fewer." |
+| Structured output | "Respond as JSON matching: `{ \"result\": number }`." |
+| Avoid repetition | "Do not repeat the question or summarize the task." |
+| Bound a list | "List at most 3 items." |
 
-## Why it matters
-
-A model asked a question it would normally *explain* will spend most of its tokens narrating an
-answer you already trust. The constraint keeps the correctness and drops the cost. The effect is
-biggest on **verbose-by-default** tasks (e.g. "write a function") — there the model otherwise
-wraps the answer in explanation and markdown.
-
-## Try it
-
-Take a verbose task on the base model and re-run it with an output constraint appended:
-
-```
-Write a Python function that checks whether a string is a palindrome.
-Output only the code. No explanation, no markdown fences.
-```
-
-Compare total tokens — the code is identical, the cost is much lower.
-
-> Notes:
-> - Constraints reduce **output** tokens. They do little when the output is already terse
->   (e.g. a one-line answer) or when a reasoning model's hidden "thinking" tokens dominate.
-> - Constraints do **not** fix a model that is *wrong* (see Part 2). For a task the base model
->   can't reason through, a constraint just gives you a wrong answer faster — model selection,
->   not output shape, is the fix there.
+For example, a comma-separated answer instruction makes the version-sort result easier to compare with its answer key. If you compare usage, use only information the interface actually reports; do not treat a shorter answer as proof of lower cost.

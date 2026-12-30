@@ -1,15 +1,17 @@
-# Challenge 03 — Coach Solution Assets
+# Challenge 03 — Historical Coach Research Assets
 
-Reference data and tooling for the coach. **Not** distributed to students — students use the
-VS Code Copilot Chat model picker + Output panel.
+These assets document experiments for an earlier version of Challenge 03. They are **not** an
+answer key or instructions for the current pickleball-planning comparison. Use
+`Student/Challenge-03.md` and `Coach/Solution-03.md` for the current exercise. This folder is
+not distributed to students.
 
 ## Contents
 
 | File | Purpose |
 |---|---|
 | `harness.py` | Measurement harness: runs N trials of each (model, task), counts pass/fail, averages tokens, with rate-limit backoff |
-| `results.md` | The measured answer-key tables referenced in `Solution-03.md` |
-| `TODO.md` | Author follow-ups / deferred enhancements |
+| `results.md` | Historical measurements for the earlier version-sort and car-wash tasks |
+| `TODO.md` | Notes from the earlier challenge design |
 
 ## Running the harness
 

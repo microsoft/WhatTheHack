@@ -1,77 +1,40 @@
-# Challenge 03 — Measurement Template
+# Challenge 03 — Measurement Worksheet
 
-Fill in the tables as you run each prompt. Get token counts from
-`View → Output → "GitHub Copilot Chat"` and/or your Copilot usage view. If exact per-request
-counts aren't shown, record *roughly* how much more text the premium model produced.
+Use this optional worksheet with the checks in the student challenge guide. Compare observed answers; do not assign numeric quality scores or assume one model will win. Record usage and its unit only if visible, otherwise write **not visible**.
 
-> Token counts vary run to run (premium reasoning models especially). Focus on the **pattern /
-> ratio**, not the absolute number.
+Models used:
 
-Record the **base-tier** and **premium-tier** model names you actually used:
-
-- Base model: `____________________`
+- Lower-cost model: `____________________`
 - Premium model: `____________________`
 
----
+## Part 1 — Quick task
 
-## Part 1 — Easy task (version sort)
-
-| | Base model | Premium model |
+| Check | Lower-cost model | Premium model |
 |---|---|---|
-| Answer given | | |
-| Correct? (Y/N) | | |
-| Total tokens | | |
+| Correct order? (yes/no) | | |
+| Comma-separated list only? (yes/no) | | |
+| Usage/cost and unit, if visible | | |
 
-**Observation:** _Were both correct? Which used fewer tokens for the same answer?_
+## Part 2 — Pickleball-club plan
 
----
-
-## Part 2 — Hard task (the car wash)
-
-| | Base model | Premium model |
+| Observable check | Lower-cost model | Premium model |
 |---|---|---|
-| Answer (walk / drive) | | |
-| Correct? (Y/N) | | |
-| Total tokens | | |
+| Asked clarifying questions before proposing a plan? | | |
+| Covers required booking features and admin tasks? (yes, or list gaps) | | |
+| Keeps excluded features out of the first version? | | |
+| Identifies five risks, including a concrete booking risk? | | |
+| Gives implementation steps and a way to test booking conflicts? | | |
+| Additional prompts sent after the first prompt? | | |
+| Usage/cost and unit, if visible | | |
 
-**Observation:** _Did the base model say "walk"? Each attempt was low-cost — but was it useful?_
+Observed difference: `________________________________________________________`
 
-### Cost-of-retries reasoning
+## Optional — Copilot Fusion
 
-- Base model cost per attempt: `__________`  |  Premium model cost (one call): `__________`
-- **How many base-model attempts equal one premium call?** `__________`
-- On this task, would *any* number of base-model attempts reliably get the right answer? `__________`
+Availability, model or effort shown, and usage if visible:
 
----
+`________________________________________________________________________`
 
-## Optional — Output constraint (verbose task, base model)
+Observed difference or "no meaningful difference":
 
-| | Base model (no constraint) | Base model (code/answer only) |
-|---|---|---|
-| Total tokens | | |
-| Token reduction | — | |
-
----
-
-## Part 3 — Decision table
-
-| Task | Base correct? | Base tokens | Premium correct? | Premium tokens | Use which model? |
-|------|---------------|-------------|------------------|----------------|------------------|
-| Part 1 (easy) | | | | | |
-| Part 2 (hard) | | | | | |
-
-### Answers
-
-1. Easy task — better value (correct + fewest tokens)? →
-2. Hard task — what did the base model's wrong answer really cost? →
-3. At 10,000 runs/day, how does your choice differ for Part 1 vs Part 2? →
-4. How do you decide *up front* whether a task is "easy → base" or "hard → premium"? →
-
----
-
-## Part 4 — Classify your own tasks
-
-| Your task | Predicted tier | Actual best tier | Prediction right? |
-|---|---|---|---|
-| 1. | | | |
-| 2. | | | |
+`________________________________________________________________________`
