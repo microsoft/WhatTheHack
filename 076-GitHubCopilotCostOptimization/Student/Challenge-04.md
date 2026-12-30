@@ -57,7 +57,10 @@ To complete this challenge successfully, you should be able to:
 
 ## Advanced Challenges (Optional)
 
-If your environment already exposes prompt-cache details, observe them during a repeated read-only lookup. Prompt caching is not specific to repository tools, and usage differences alone do not prove a cache hit or invalidation.
+### Break the Cache
 
-- Record only cache or usage fields the interface actually shows. **Not visible** or **inconclusive** is a valid result; no cache hit or savings is required.
-- Do not alter shared settings, change models, or modify the prompt to force a cache outcome.
+Copilot can reuse context from earlier requests, potentially reducing input costs. But some actions during a session can disrupt that reuse.
+
+Can you find an action that might break the cache? Design an experiment to test it, and compare what you observe before and after the change. What does this tell you about keeping your Copilot sessions cost-efficient?
+
+If cache data isn't available, explain how you would validate your hypothesis.
