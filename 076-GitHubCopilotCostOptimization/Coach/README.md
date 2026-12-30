@@ -18,7 +18,7 @@ This hack teaches teams to maximize code quality while minimizing GitHub Copilot
    - Audit and restructure global instructions into scoped files, and replace broad references with pinned attachments
 - Challenge 03: **[Model Selection & Output Constraints](./Solution-03.md)**
    - Compare two models on a checkable task and a shared pickleball-club planning task
-- Challenge 04: **[Session Configuration (Tools + Cache)](./Solution-04.md)**
+- Challenge 04: **[Exploring Copilot Tool Usage](./Solution-04.md)**
    - Verify a pinned, read-only repository lookup; optionally observe cache information when visible
 - Challenge 05: **[Token Golf Competition](./Solution-05.md)**
    - Complete a coding task with the lowest credit spend while meeting all acceptance criteria
@@ -74,7 +74,7 @@ This hack can be delivered as a half-day or full-day event:
 - Challenge 01: Spec-Driven Development (45 minutes)
 - Challenge 02: Context Engineering (45 minutes)
 - Challenge 03: Model Selection & Output Constraints (45 minutes)
-- Challenge 04: Session Configuration (30 minutes)
+- Challenge 04: Exploring Copilot Tool Usage (30 minutes)
 - Challenge 05: Token Golf Competition (45 minutes)
 
 ### Full-Day Format (6-7 hours)
@@ -83,7 +83,7 @@ This hack can be delivered as a half-day or full-day event:
 - Challenge 02: Context Engineering (60 minutes)
 - Break (15 minutes)
 - Challenge 03: Model Selection & Output Constraints (60 minutes)
-- Challenge 04: Session Configuration (45 minutes)
+- Challenge 04: Exploring Copilot Tool Usage (45 minutes)
 - Break (15 minutes)
 - Challenge 05: Token Golf Competition (60 minutes)
 - Debrief & Winning Strategies (30 minutes)

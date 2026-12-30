@@ -22,7 +22,7 @@ Your "par score" should represent a well-optimized solution—not perfect, but c
 - Spec-first approach (Challenge 01)
 - Global instructions scoped appropriately (Challenge 02)
 - Efficient model selection (Challenge 03)
-- Clean session hygiene (Challenge 04)
+- Read-only repository-tool use (Challenge 04)
 
 Typical par scores for a moderate complexity task: 15-25 credits (vs. 60-100 unoptimized).
 
@@ -39,7 +39,7 @@ Teams must document their complete approach, not just final credits. This preven
   - Spec-first approach (Challenge 01)
   - Which instruction scoping strategy (Challenge 02)
   - Output constraints used (Challenge 03)
-  - Tools pruned (Challenge 04)
+  - Repository-tool use and availability (Challenge 04)
 - Any custom techniques or strategies
 
 **What Counts Toward Score:**

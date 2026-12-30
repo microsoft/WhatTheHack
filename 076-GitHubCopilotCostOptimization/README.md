@@ -26,7 +26,7 @@ In this hack, you will learn practical techniques to optimize GitHub Copilot usa
    - Audit and restructure global instructions into scoped files, and replace broad references with pinned attachments
 - Challenge 03: **[Model Selection & Output Constraints](Student/Challenge-03.md)**
    - Compare model responses on a checkable task and an open-ended planning task
-- Challenge 04: **[Session Configuration (Tools + Cache)](Student/Challenge-04.md)**
+- Challenge 04: **[Exploring Copilot Tool Usage](Student/Challenge-04.md)**
    - Verify a read-only repository lookup and optionally observe visible cache information
 - Challenge 05: **[Token Golf Competition](Student/Challenge-05.md)**
    - Complete a coding task with the lowest credit spend while meeting all acceptance criteria

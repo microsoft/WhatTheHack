@@ -1,4 +1,4 @@
-# Challenge 04 - Session Configuration (Tools + Cache) - Coach's Guide
+# Challenge 04 - Exploring Copilot Tool Usage - Coach's Guide
 
 [< Previous Solution](./Solution-03.md) - **[Home](./README.md)** - [Next Solution >](./Solution-05.md)
 
