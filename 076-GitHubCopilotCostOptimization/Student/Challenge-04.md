@@ -19,7 +19,7 @@ In microsoft/TypeScript, find the three most recently opened issues.
 For each, give its title, issue number, creation date, and link.
 ```
 
-Next, identify which MCP tools and skills were actually used.
+Next, identify which MCP tools and skills were actually used (if any).
 
 Disable the unused tools and skills, repeat the scan, and measure the credit difference. Each unused tool adds token overhead on every agent step because its schema is included in the system prompt.
 
