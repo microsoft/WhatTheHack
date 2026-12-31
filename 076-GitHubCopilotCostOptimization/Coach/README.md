@@ -43,6 +43,7 @@ The Codespace (and Student Resources package) contains:
   - Bloated `.github/copilot-instructions.md` (~1500 tokens) for Challenge 02
   - Sample code with opportunities for spec-first vs. trial-and-error comparison
 - **Baseline coding task** (baseline-task.md) for Challenge 00
+- **Model selection prompts + measurement template** (`Challenge-03-ModelSelection/`) for Challenge 03
 
 Historical coach-only model-selection research assets are in `Solutions/Challenge-03-ModelSelection-Solutions/`; they describe earlier tasks and are not an answer key for current Challenge 03.
 

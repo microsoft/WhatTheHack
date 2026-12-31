@@ -6,9 +6,9 @@
 
 Not every task needs the most powerful model. A lower-cost model may handle a simple task well, while a more demanding task may benefit from a different model. Extra prompts and rework also affect the total cost of getting a useful result.
 
-In this challenge, you will compare two models on a quick task and an open-ended pickleball app planning task. You will compare their answers against the same observable checks, without assuming that one model will win.
+In this challenge, you will compare two models on a quick task and an open-ended pickleball app task. You can optionally repeat the open-ended task using **GitHub Copilot Fusion**, which selects models automatically.
 
-> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. A higher price or model choice does not guarantee a better answer.
+> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. Neither a higher price nor automatic model selection guarantees a better answer.
 
 ## Description
 
@@ -107,10 +107,10 @@ The cost trade-off is whether the result meets your needs with less follow-up an
 
 To complete this challenge successfully, you should be able to:
 
-- Verify the same simple prompt with two models against the answer key
+- Run the same simple prompt with two models and check the answers against the answer key
 - Compare both pickleball plans against the same requirements using the checklist, without numerical quality scores
 - Record visible usage in its reported unit, or explicitly mark it as not visible
-- Explain one observed difference between the two plans, noting when cost could not be measured
+- Explain one observed trade-off between requirement coverage, follow-up effort, and cost, noting where cost could not be measured
 
 ## Learning Resources
 
@@ -125,7 +125,12 @@ To complete this challenge successfully, you should be able to:
 - Compare results against requirements, not model reputation or answer length.
 - Output constraints such as "list only" help communicate what you need; they do not guarantee correctness.
 - Count follow-up prompts as effort, not as a substitute for measured cost.
-- The best choice meets your quality needs at an acceptable total cost and effort. Validate the result whichever model you use.
+- The best choice meets your quality needs at an acceptable total cost and effort. Fusion can automate model selection, but you still validate the result.
+
+## Reflection Questions
+
+- Did the higher-priced model provide an observable benefit on either task? Point to one checklist result.
+- If you tried Fusion, did it change the result or mainly remove the need to choose a model? What could you verify about its usage?
 
 ## Advanced Challenges (Optional)
 
@@ -133,4 +138,4 @@ You have seen how choosing different models can affect results. New models are r
 
 - In a new chat, repeat the exact Part 2 prompt and shared brief using the same chat mode and starting context. Select Fusion Standard if it is available.
 - Compare its plan with the two hand-picked attempts using the same checks. If the interface shows which model Fusion selected or its effort level, record it; record usage only if visible, otherwise write **not visible**.
-- Note one observed difference or **no meaningful difference**. If Fusion is unavailable, record that and continue without changing organization or shared settings.
+- Note your observations and explore what else Fusion can do.

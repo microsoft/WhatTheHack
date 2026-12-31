@@ -4,7 +4,7 @@
 
 GitHub Copilot transforms developer productivity, but with usage-based billing (UBB), every token counts. This What The Hack teaches engineering teams how to maximize code quality while minimizing AI credit spend through smart engineering practices.
 
-You'll learn to control the three cost levers: what enters the context (instructions, attachments, available tools), what the model produces (model selection, output constraints), and how efficiently you use the session (deterministic feedback loops and optional observation of prompt-cache information). By the end, you'll understand that most Copilot cost optimization isn't about restricting usage, it's about engineering better inputs and workflows that help the agent succeed faster.
+You'll learn to control the three cost levers: what enters the context (instructions, attachments, MCP tools), what the model produces (model selection, output constraints), and how efficiently you use the session (cache management, context window hygiene, deterministic feedback loops). By the end, you'll understand that most Copilot cost optimization isn't about restricting usage, it's about engineering better inputs and workflows that help the agent succeed faster.
 
 ## Learning Objectives
 

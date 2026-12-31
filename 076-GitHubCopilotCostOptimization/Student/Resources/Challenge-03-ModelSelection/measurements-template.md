@@ -1,4 +1,4 @@
-# Challenge 03 — Measurement Worksheet
+# Challenge 03 — Measurement Template
 
 Use this optional worksheet with the checks in the student challenge guide. Compare observed answers; do not assign numeric quality scores or assume one model will win. Record usage and its unit only if visible, otherwise write **not visible**.
 
@@ -28,6 +28,13 @@ Models used:
 | Usage/cost and unit, if visible | | |
 
 Observed difference: `________________________________________________________`
+
+## Optional — Output constraint (verbose task)
+
+| | No constraint | Code/answer only |
+|---|---|---|
+| Output comparison | | |
+| Usage/cost and unit, if visible | | |
 
 ## Optional — Copilot Fusion
 

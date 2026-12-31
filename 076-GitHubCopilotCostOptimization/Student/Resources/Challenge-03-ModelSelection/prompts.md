@@ -1,6 +1,6 @@
 # Challenge 03 — Prompts
 
-Use the same prompt and starting context with each model. The full instructions and checks are in the student challenge guide.
+Run each prompt **verbatim**. Keep the same chat mode and starting context across models. The full instructions and checks are in the student challenge guide.
 
 ## Part 1 — Quick model comparison
 
@@ -33,3 +33,20 @@ Use these requirements to produce the plan and highlight the top 5 risks.
 ```
 
 For the optional Fusion exercise, reuse the same prompt and brief. Do not assume which model or effort Fusion uses; record those details only if the interface shows them.
+
+## Optional — Output constraint variant (verbose coding task)
+
+Pick a task the model is verbose about by default, then constrain the output:
+
+```
+Write a Python function that checks whether a string is a palindrome.
+```
+
+then
+
+```
+Write a Python function that checks whether a string is a palindrome.
+Output only the code. No explanation, no markdown fences.
+```
+
+Run both on the same model and compare the results and any visible usage. The constraint does not guarantee identical code or a cost reduction.

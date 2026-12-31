@@ -4,11 +4,17 @@
 
 ## Introduction
 
-Copilot can use repository tools to look up source files. Tool definitions may add context to a request, but a response alone does not show which tools were used or how much usage they consumed. In this challenge, you will verify a small read-only lookup against a pinned source revision and record only what your environment actually exposes.
+MCP tools and Skills can add context to agent requests. A tool's name, description, and parameter schema may be made available to the model, even if the tool is never invoked.
+
+Meanwhile, changing configuration mid-session may affect cache reuse, potentially requiring some context to be reprocessed.
+
+In this challenge, you'll explore tool use in a repository lookup and, if usage is visible, observe its credit spend.
 
 ## Description
 
-Use an already available read-only repository tool, if one is provided in your Copilot environment, to inspect the root `package.json` in [microsoft/TypeScript at the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json). Do not run scripts, edit files, or change shared tool settings. If no repository-reading tool is available, record that limitation; do not install or configure one for this challenge.
+### Part 1: Explore Tool Usage
+
+Use GitHub Copilot to find the `build` and `test` script values in the root `package.json` of the `microsoft/TypeScript` repository at [the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json) and report back. Use an already available read-only repository tool, if one is provided. Do not run scripts, edit files, or change shared tool settings. If no repository-reading tool is available, record that limitation; do not install or configure one for this challenge.
 
 Use this exact prompt:
 
@@ -23,36 +29,32 @@ the pinned file with a read-only repository tool, say so.
 
 If your environment lets you select repository tools per chat without changing shared settings, compare an attempt without repository-reading access with an attempt using one available read-only repository tool. Keep the prompt, model, chat mode, reasoning settings, starting context, and source revision identical; vary only repository-reading access. Otherwise, make one attempt with the tool if it is available and mark the comparison **unavailable**.
 
-### Record
-
-| Observation | Without repository-reading access | With read-only repository tool |
-|---|---|---|
-| `scripts.build` and `scripts.test` reported, or "unable to verify" | | |
-| File path and pinned revision cited? (yes/no) | | |
-| Repository tool invocation visible? (yes/no/not visible) | N/A | |
-| Usage/cost and unit, if visible; otherwise "not visible" | | |
-
-Validate any reported values against the pinned `package.json` linked above. Tool activity and per-request usage may not be exposed; record **not visible** rather than inferring them from the answer, output length, or displayed model rates.
+Next, identify which tools were actually used, if tool activity is visible. Record the reported script values, file path, revision, and usage in its reported unit when visible. Validate any reported values against the pinned `package.json` linked above. If tool activity or per-request usage is not exposed, record **not visible** rather than inferring it from the answer, output length, or displayed model rates.
 
 ## Success Criteria
 
 To complete this challenge successfully, you should be able to:
 
-- Verify the reported script values against the root `package.json` at the specified commit, or show that the file could not be accessed
-- Demonstrate a read-only repository lookup, or record that no such tool was available
-- Show that any comparison kept the prompt and other settings the same, varying only repository-reading access; otherwise mark comparison unavailable
-- Record tool activity and usage only when visible, using **not visible** when the interface does not show them
+- Show which repository tools were enabled at the start, if visible
+- Complete the TypeScript repository lookup and verify the `build` and `test` script values, file path, and revision, or record that no read-only repository tool was available
+- Identify which tools were actually invoked by examining available tool activity, such as VS Code Output panel logs; otherwise record **not visible**
+- Show any comparison used the same prompt and settings, varying only repository-reading access; otherwise record **unavailable**
+- Show comparative credit costs if visible, using the reported unit; otherwise record **not visible**
+- Document your findings: reported values and tool activity, and usage before and after if a comparison is available
 
 ## Learning Resources
 
 - [TypeScript root package.json at the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json)
+- [Managing Context in GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/context-management)
 - [Model Context Protocol Tools Specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools.md)
+- [Anthropic Prompt Caching](https://claude.com/blog/prompt-caching)
 - [GitHub Copilot Usage-Based Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
 
 ## Tips
 
 - Confirm the repository, file path, and commit before trusting a result.
 - Keep the task read-only; the build and test scripts are values to inspect, not commands to run.
+- The VS Code Output panel (View → Output → "GitHub Copilot") may show tool invocations, depending on your environment.
 - A displayed model rate is not measured usage, and an answer by itself does not prove a tool was called.
 
 ## Advanced Challenges (Optional)
