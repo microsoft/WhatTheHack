@@ -15,12 +15,8 @@ Use GitHub Copilot to find the `build` and `test` script values in the root `pac
 Use this exact prompt:
 
 ```text
-Inspect only the root package.json in microsoft/TypeScript at commit
-89f33179f4362995cc4a9d523e49493f52127b31. Use an available read-only
-repository tool to retrieve the file at that exact revision. Report the
-scripts.build and scripts.test values exactly as written, with the file path
-and revision. Do not run commands, edit files, or guess. If you cannot access
-the pinned file with a read-only repository tool, say so.
+In microsoft/TypeScript, find the three most recently opened issues.
+For each, give its title, issue number, creation date, and link.
 ```
 
 Next, identify which MCP tools and skills were actually used.
