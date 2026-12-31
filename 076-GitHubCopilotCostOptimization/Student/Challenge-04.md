@@ -4,11 +4,9 @@
 
 ## Introduction
 
-MCP tools and Skills can add context to agent requests. A tool's name, description, and parameter schema may be made available to the model, even if the tool is never invoked.
+MCP tools and Skills can add context to agent requests. A tool's name, description, and parameter schema may be made available to the model, even if the tool is never invoked. A session with many unused tools burns credits before you've written a line of code.
 
-Meanwhile, changing configuration mid-session may affect cache reuse, potentially requiring some context to be reprocessed.
-
-In this challenge, you'll explore tool use in a repository lookup and, if usage is visible, observe its credit spend.
+In this challenge, you'll measure the real cost of tool sprawl and observe how session hygiene affects your credit spend.
 
 ## Description
 
