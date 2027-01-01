@@ -35,6 +35,7 @@ The supplied Codespaces setup installs VS Code and Copilot extensions but does n
 **Students Can't Measure Credits Accurately:**
 - Record usage in the interface's unit only when shown; otherwise accept **not visible**
 - Do not infer tool use from a correct answer, output length, or model rate, or claim that a tool configuration saved credits
+- GitHub Copilot CLI is useful for exploring tool-related context and usage: [`/context`](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management#context-usage-using-the-context-command) shows system and MCP tool-definition tokens, and [`/session info`](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle#viewing-details-of-a-session) shows session credits and tokens. These session totals are not exact costs attributed to individual tools.
 
 ### Hints to Share
 
@@ -49,7 +50,7 @@ Students should show which repository tools were enabled if visible, report and 
 
 The **Break the Cache** exercise is optional. It asks students to propose an action and design an experiment, not follow a prescribed procedure. Prompt caching is not specific to repository tools.
 
-For coaches, [GitHub's cache guidance](https://docs.github.com/en/copilot/tutorials/optimize-ai-usage#4-preserve-the-cache) lists actions that can disrupt reuse:
+For coaches, [GitHub's cache guidance](https://docs.github.com/en/copilot/tutorials/optimize-ai-usage#4-preserve-the-cache) notes that changing models or enabled tools may invalidate cache reuse. It lists these examples:
 - Switching models during a session
 - Changing reasoning effort, context size, or enabled tools and MCP servers
 - Pausing long enough for the cache to expire
