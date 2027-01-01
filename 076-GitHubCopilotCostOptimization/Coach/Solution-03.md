@@ -36,9 +36,3 @@ Students should produce a completed comparison of both tasks and explain an obse
 - Lower cost per request is not lower cost per result.
 - Match the model to the task and compare results against the requirements.
 - Output constraints can help specify the desired response, but they do not guarantee correctness.
-
-## Advanced Challenges
-
-Copilot Fusion is an optional advanced exercise in the student guide, not a required third comparison. If students try it, they reuse the same pickleball prompt, brief, and checks. Record model, effort, and usage only when visible; do not claim a quality or cost advantage from a single attempt. If it is unavailable, continue with the core challenge.
-
-**Coach hint:** [Fusion's workflow patterns](https://docs.github.com/en/copilot/concepts/models/copilot-fusion#workflow-patterns) include single-model, cascade, and critique. Fusion Standard uses one model; higher effort levels can use additional models for review, depending on the task.

@@ -6,9 +6,9 @@
 
 Not every task needs the most powerful model. A lower-cost model may handle a simple task well, while a more demanding task may benefit from a different model. Extra prompts and rework also affect the total cost of getting a useful result.
 
-In this challenge, you will compare two models on a quick task and an open-ended pickleball app task. You can optionally repeat the open-ended task using **GitHub Copilot Fusion**, which selects models automatically.
+In this challenge, you will compare two models on a quick task and an open-ended pickleball app task.
 
-> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. Neither a higher price nor automatic model selection guarantees a better answer.
+> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. A higher price does not guarantee a better answer.
 
 ## Description
 
@@ -115,7 +115,6 @@ To complete this challenge successfully, you should be able to:
 ## Learning Resources
 
 - [Supported AI Models in GitHub Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
-- [About GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
 - [Models and Pricing for GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
 - [GitHub Copilot Usage-Based Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
 
@@ -125,17 +124,8 @@ To complete this challenge successfully, you should be able to:
 - Compare results against requirements, not model reputation or answer length.
 - Output constraints such as "list only" help communicate what you need; they do not guarantee correctness.
 - Count follow-up prompts as effort, not as a substitute for measured cost.
-- The best choice meets your quality needs at an acceptable total cost and effort. Fusion can automate model selection, but you still validate the result.
+- The best choice meets your quality needs at an acceptable total cost and effort.
 
 ## Reflection Questions
 
 - Did the higher-priced model provide an observable benefit on either task? Point to one checklist result.
-- If you tried Fusion, did it change the result or mainly remove the need to choose a model? What could you verify about its usage?
-
-## Advanced Challenges (Optional)
-
-You have seen how choosing different models can affect results. New models are released constantly, so it can be hard to know which model to select. **Copilot Fusion** can help when you are unsure by selecting a model for the task. Try the same pickleball planning task and compare Fusion's result with your hand-picked model results.
-
-- In a new chat, repeat the exact Part 2 prompt and shared brief using the same chat mode and starting context. Select Fusion Standard if it is available.
-- Compare its plan with the two hand-picked attempts using the same checks. If the interface shows which model Fusion selected or its effort level, record it; record usage only if visible, otherwise write **not visible**.
-- Note your observations and explore what else Fusion can do.
