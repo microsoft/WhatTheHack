@@ -6,9 +6,9 @@
 
 Not every task needs the most powerful model. A lower-cost model may handle a simple task well, while a more demanding task may benefit from a different model. Extra prompts and rework also affect the total cost of getting a useful result.
 
-In this challenge, you will compare two models on a quick task and an open-ended pickleball app task. Then you will repeat the open-ended task using **GitHub Copilot Fusion**, which selects models automatically.
+In this challenge, you will compare two models on a quick task and an open-ended pickleball app task.
 
-> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. Neither a higher price nor automatic model selection guarantees a better answer.
+> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. A higher price does not guarantee a better answer.
 
 ## Description
 
@@ -80,18 +80,18 @@ Use these requirements to produce the plan and highlight the top 5 risks.
 
 ### Record
 
-Use **yes/no** for the checks. For requirement coverage, list any missing items instead of assigning a score. Leave the Fusion column for Part 3.
+Use **yes/no** for the checks. For requirement coverage, list any missing items instead of assigning a score.
 
-| Observable check | Lower-cost model: ___ | Premium model: ___ | Fusion: ___ |
-|---|---|---|---|
-| Asked clarifying questions before proposing a plan? | | | |
-| Covers sign-in, availability, booking, own-booking cancellation, and admin court/hours management? (yes, or list gaps) | | | |
-| Keeps payments, rankings, and matchmaking out of the first version? | | | |
-| Identifies five risks? | | | |
-| Names a concrete court-booking risk? (quote one, or "none") | | | |
-| Gives implementation steps and a way to test booking conflicts? | | | |
-| Additional prompts sent after the first prompt? (count the shared brief) | | | |
-| Usage/cost and unit, if visible; otherwise "not visible" | | | |
+| Observable check | Lower-cost model: ___ | Premium model: ___ |
+|---|---|---|
+| Asked clarifying questions before proposing a plan? | | |
+| Covers sign-in, availability, booking, own-booking cancellation, and admin court/hours management? (yes, or list gaps) | | |
+| Keeps payments, rankings, and matchmaking out of the first version? | | |
+| Identifies five risks? | | |
+| Names a concrete court-booking risk? (quote one, or "none") | | |
+| Gives implementation steps and a way to test booking conflicts? | | |
+| Additional prompts sent after the first prompt? (count the shared brief) | | |
+| Usage/cost and unit, if visible; otherwise "not visible" | | |
 
 > **Planning, not coding:** You are comparing implementation plans, not building the app. Code functionality is **not tested** in this exercise; generated code is not evidence that the app works.
 
@@ -103,38 +103,18 @@ The cost trade-off is whether the result meets your needs with less follow-up an
 
 ---
 
-## Part 3 — GitHub Copilot Fusion
-
-**Copilot Fusion** is a model router and orchestrator: you select Fusion rather than a specific model, and it chooses models and execution patterns for the task. This reduces the need to choose a model manually for each step.
-
-According to the [Fusion documentation](https://docs.github.com/en/copilot/concepts/models/copilot-fusion), **Fusion Standard** selects one model per task. Higher effort levels can use additional models for drafting and review. Fusion usage is billed for the models it uses, with no separate Fusion charge; additional model calls can consume more AI credits. Check current pricing and any applicable discounts rather than assuming Fusion is cheaper.
-
-Start a new chat using the same mode and context as Part 2. In the model picker, select **Copilot Fusion** with the **Standard** effort level. Repeat the exact Part 2 prompt and shared brief, following the same two-prompt limit.
-
-If model information appears during progress or when you hover over the effort level below the response, record it. Otherwise, write **not visible**. Do not ask the model to identify itself.
-
-Complete the Fusion column in the Part 2 table, noting the effort level and model used in its heading if shown. Then compare all three attempts and name **one observed difference**, or write **no meaningful difference**.
-
-> **Availability:** Models and Fusion availability depend on your plan and organization policies. If Fusion Standard is not available, ask your facilitator for a demonstration and mark the column **demo** or **unavailable**. Do not change organization policies or spend time troubleshooting during the challenge.
-
-### What to notice
-
-Fusion may select a model you already used in Part 2, so the output may not differ significantly. Even the same model can return different answers on separate runs. The value to explore is **automated model selection**, not a promise of better quality or lower cost. These few attempts are observations, not a model benchmark.
-
 ## Success Criteria
 
 To complete this challenge successfully, you should be able to:
 
 - Run the same simple prompt with two models and check the answers against the answer key
 - Compare both pickleball plans against the same requirements using the checklist, without numerical quality scores
-- Repeat the pickleball task with Fusion, or record a facilitator demonstration or availability limitation
 - Record visible usage in its reported unit, or explicitly mark it as not visible
 - Explain one observed trade-off between requirement coverage, follow-up effort, and cost, noting where cost could not be measured
 
 ## Learning Resources
 
 - [Supported AI Models in GitHub Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
-- [About GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
 - [Models and Pricing for GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
 - [GitHub Copilot Usage-Based Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
 
@@ -144,9 +124,8 @@ To complete this challenge successfully, you should be able to:
 - Compare results against requirements, not model reputation or answer length.
 - Output constraints such as "list only" help communicate what you need; they do not guarantee correctness.
 - Count follow-up prompts as effort, not as a substitute for measured cost.
-- The best choice meets your quality needs at an acceptable total cost and effort. Fusion can automate model selection, but you still validate the result.
+- The best choice meets your quality needs at an acceptable total cost and effort.
 
 ## Reflection Questions
 
-1. Did the higher-priced model provide an observable benefit on either task? Point to one checklist result.
-2. Did Fusion change the result or mainly remove the need to choose a model? What could you verify about its usage?
+- Did the higher-priced model provide an observable benefit on either task? Point to one checklist result.
