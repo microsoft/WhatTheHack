@@ -44,8 +44,6 @@ The Codespace (and Student Resources package) contains:
   - Sample code with opportunities for spec-first vs. trial-and-error comparison
 - **Baseline coding task** (baseline-task.md) for Challenge 00
 
-Historical coach-only model-selection research assets are in `Solutions/Challenge-03-ModelSelection-Solutions/`; they describe earlier tasks and are not an answer key for current Challenge 03.
-
 Challenge 04 uses an already available read-only repository tool when the environment provides one; the Codespace does not configure an MCP server. Do not require students to install one or change shared settings.
 
 Challenge 05 (Token Golf) requires no starter codebase or spec file—the weather dashboard task and its acceptance criteria are described directly in the student's Challenge 05 guide.
