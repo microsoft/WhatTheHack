@@ -47,7 +47,14 @@ Students should show which repository tools were enabled if visible, report and 
 
 ### Extension Challenges
 
-The optional **Break the Cache** challenge asks students to propose an action and design an experiment, not follow a prescribed procedure. Prompt caching is not specific to repository tools. If students need a hint, [OpenAI's API prompt-caching documentation](https://developers.openai.com/api/docs/guides/prompt-caching) describes how changing a cached prompt prefix or tool definitions can prevent a match. This is a provider example, not a guarantee of how Copilot handles a particular change.
+The **Break the Cache** exercise is optional. It asks students to propose an action and design an experiment, not follow a prescribed procedure. Prompt caching is not specific to repository tools.
+
+For coaches, [GitHub's cache guidance](https://docs.github.com/en/copilot/tutorials/optimize-ai-usage#4-preserve-the-cache) lists actions that can disrupt reuse:
+- Switching models during a session
+- Changing reasoning effort, context size, or enabled tools and MCP servers
+- Pausing long enough for the cache to expire
+
+Cache behavior and expiration can vary by model and Copilot surface; none of these examples guarantees an observable cache miss.
 
 Encourage controlled comparisons and changes that do not affect shared settings. Cache metrics may be unavailable or inconclusive; in that case, accept an explanation of how the student would validate their hypothesis. A change in total usage alone does not establish a cache miss, and neither a cache hit nor savings is required.
 
