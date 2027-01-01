@@ -4,43 +4,33 @@
 
 ## Introduction
 
-MCP tools and Skills can add context to agent requests. A tool's name, description, and parameter schema may be made available to the model, even if the tool is never invoked.
+MCP tools and Skills can add context to agent requests. A tool's name, description, and parameter schema may be made available to the model, even if the tool is never invoked. A session with many unused tools burns credits before you've written a line of code.
 
-Meanwhile, changing configuration mid-session may affect cache reuse, potentially requiring some context to be reprocessed.
-
-In this challenge, you'll explore tool use in a repository lookup and, if usage is visible, observe its credit spend.
+In this challenge, you'll measure the real cost of tool sprawl and observe how session hygiene affects your credit spend.
 
 ## Description
 
-### Part 1: Explore Tool Usage
-
-Use GitHub Copilot to find the `build` and `test` script values in the root `package.json` of the `microsoft/TypeScript` repository at [the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json) and report back. Use an already available read-only repository tool, if one is provided. Do not run scripts, edit files, or change shared tool settings. If no repository-reading tool is available, record that limitation; do not install or configure one for this challenge.
+Use GitHub Copilot to find the `build` and `test` script values in the root `package.json` of the `microsoft/TypeScript` repository at [the pinned revision](https://github.com/microsoft/TypeScript/blob/89f33179f4362995cc4a9d523e49493f52127b31/package.json) and report back. If you don't have MCP servers enabled already, try the GitHub MCP server with all its tools. Complete the task with all tools enabled and record your credit spend.
 
 Use this exact prompt:
 
 ```text
-Inspect only the root package.json in microsoft/TypeScript at commit
-89f33179f4362995cc4a9d523e49493f52127b31. Use an available read-only
-repository tool to retrieve the file at that exact revision. Report the
-scripts.build and scripts.test values exactly as written, with the file path
-and revision. Do not run commands, edit files, or guess. If you cannot access
-the pinned file with a read-only repository tool, say so.
+In microsoft/TypeScript, find the three most recently opened issues.
+For each, give its title, issue number, creation date, and link.
 ```
 
-If your environment lets you select repository tools per chat without changing shared settings, compare an attempt without repository-reading access with an attempt using one available read-only repository tool. Keep the prompt, model, chat mode, reasoning settings, starting context, and source revision identical; vary only repository-reading access. Otherwise, make one attempt with the tool if it is available and mark the comparison **unavailable**.
+Next, identify which MCP tools and skills were actually used (if any).
 
-Next, identify which tools were actually used, if tool activity is visible. Record the reported script values, file path, revision, and usage in its reported unit when visible. Validate any reported values against the pinned `package.json` linked above. If tool activity or per-request usage is not exposed, record **not visible** rather than inferring it from the answer, output length, or displayed model rates.
+Disable the unused tools and skills, repeat the scan, and measure the credit difference. Each unused tool adds token overhead on every agent step because its schema is included in the system prompt.
 
 ## Success Criteria
 
 To complete this challenge successfully, you should be able to:
 
-- Show which repository tools were enabled at the start, if visible
-- Complete the TypeScript repository lookup and verify the `build` and `test` script values, file path, and revision, or record that no read-only repository tool was available
-- Identify which tools were actually invoked by examining available tool activity, such as VS Code Output panel logs; otherwise record **not visible**
-- Show any comparison used the same prompt and settings, varying only repository-reading access; otherwise record **unavailable**
-- Show comparative credit costs if visible, using the reported unit; otherwise record **not visible**
-- Document your findings: reported values and tool activity, and usage before and after if a comparison is available
+- Show which MCP tools were enabled at the start
+- Complete the TypeScript repository scan and generate a report with file paths and dependencies
+- Identify which tools were actually invoked by examining VS Code Output panel logs
+- Demonstrate measurable credit savings from disabling unused tools on the same scan task
 
 ## Learning Resources
 
@@ -64,5 +54,3 @@ To complete this challenge successfully, you should be able to:
 Copilot can reuse context from earlier requests, potentially reducing input costs. But some actions during a session can disrupt that reuse.
 
 Can you find an action that might break the cache? Design an experiment to test it, and compare what you observe before and after the change. What does this tell you about keeping your Copilot sessions cost-efficient?
-
-If cache data isn't available, explain how you would validate your hypothesis.
